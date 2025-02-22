@@ -12,12 +12,6 @@ local on_attach = function(client, bufnr)
     end
 end
 
-nvim_lsp.tsserver.setup {
-    on_attach = on_attach,
-    filetypes = { "typescript", "typescriptreact", "typescript.tsx" },
-    cmd = { "typescript-language-server", "--stdio" }
-}
-
 nvim_lsp.lua_ls.setup {
     on_attach = on_attach,
     settings = {
@@ -38,4 +32,9 @@ nvim_lsp.lua_ls.setup {
             }
         }
     }
+}
+
+nvim_lsp.terraformls.setup {
+    on_attach = on_attach,
+    filetypes = { "terraform", "tf", "terraform-vars" }
 }

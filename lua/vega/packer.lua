@@ -16,7 +16,7 @@ packer.startup(function(use)
     use("nvim-telescope/telescope.nvim")              -- fuzzy finder
     use("nvim-telescope/telescope-file-browser.nvim") -- fuzzy finder file browser
     use("kyazdani42/nvim-web-devicons")               -- File icons
-    use 'glepnir/lspsaga.nvim'                        -- LSP UIs
+    -- use("nvimdev/lspsaga.nvim")
     use("L3MON4D3/LuaSnip")                           -- Snippet
     use("hoob3rt/lualine.nvim")
     use("neovim/nvim-lspconfig")
