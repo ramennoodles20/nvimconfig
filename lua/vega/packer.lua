@@ -36,4 +36,6 @@ packer.startup(function(use)
     use("williamboman/mason-lspconfig.nvim") -- lsp config helper
 
     use("jose-elias-alvarez/null-ls.nvim")
+
+    use("tpope/vim-commentary") -- comment out lines
 end)

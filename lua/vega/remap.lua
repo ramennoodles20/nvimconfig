@@ -28,6 +28,8 @@ nnoremap("dw", 'vb"_d')
 
 nnoremap("<leader>ca", "<cmd>lua vim.lsp.buf.code_action()<CR>")
 
+nnoremap("<leader>ii", "<cmd>:lua vim.diagnostic.open_float()<CR>")
+
 nnoremap("<leader>gs", "<cmd>Gitsigns preview_hunk<CR>")
 nnoremap("<leader>ga", "<cmd>Gitsigns preview_hunk_inline<CR>")
 nnoremap("<leader>gr", "<cmd>Gitsigns reset_hunk<CR>")

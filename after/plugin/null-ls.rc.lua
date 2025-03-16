@@ -15,6 +15,7 @@ null_ls.setup {
             diagnostics_format = '[eslint] #{m}\n(#{c})'
         }),
         null_ls.builtins.diagnostics.pylint,
-        null_ls.builtins.formatting.black
+        null_ls.builtins.formatting.black,
+        null_ls.builtins.formatting.prettier
     }
 }

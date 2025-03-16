@@ -38,3 +38,21 @@ nvim_lsp.terraformls.setup {
     on_attach = on_attach,
     filetypes = { "terraform", "tf", "terraform-vars" }
 }
+
+nvim_lsp.dockerls.setup {
+    on_attach = on_attach,
+
+}
+
+nvim_lsp.docker_compose_language_service.setup {
+    on_attach = on_attach,
+    filetypes = { "yml", "yaml" }
+}
+
+nvim_lsp.html.setup {
+    on_attach = on_attach
+}
+
+nvim_lsp.ts_ls.setup {
+    on_attach = on_attach
+}
