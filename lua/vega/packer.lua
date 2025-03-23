@@ -25,10 +25,7 @@ packer.startup(function(use)
     use("hrsh7th/cmp-nvim-lsp") -- nvim-cmp source for newvim's buil-in LSP
     use("hrsh7th/nvim-cmp")     -- Completion
     use("preservim/tagbar")     -- tagbar for vim
-    use({
-        "nvim-treesitter/nvim-treesitter",
-        run = ":TSUpdate",
-    })
+    use("liuchengxu/vista.vim")
     use("windwp/nvim-autopairs")
     use("windwp/nvim-ts-autotag")
     use("ThePrimeagen/harpoon")              -- file navigation
@@ -38,4 +35,14 @@ packer.startup(function(use)
     use("jose-elias-alvarez/null-ls.nvim")
 
     use("tpope/vim-commentary") -- comment out lines
+    use('lewis6991/gitsigns.nvim')
+    use('tpope/vim-fugitive')
+    use({
+        "nvim-treesitter/nvim-treesitter",
+        run = ":TSUpdate",
+    })
+    use({
+        'nvim-treesitter/playground',
+        requires = 'nvim-treesitter/nvim-treesitter'
+    })
 end)

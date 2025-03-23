@@ -5,6 +5,6 @@ autotag.setup({
     -- TODO: extend the actual list of filetypes
     autotag = {
         enable = true,
-        filetypes = { "html", "htmldjango", "xml" }
+        filetypes = { "html", "htmldjango", "xml", "ts", "js" }
     }
 })

@@ -10,6 +10,9 @@ local on_attach = function(client, bufnr)
         vim.api.nvim_command [[autocmd BufWritePre <buffer> lua vim.lsp.buf.format()]]
         vim.api.nvim_command [[augroup END]]
     end
+    if client.server_capabilities.renameProvider then
+        vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, { buffer = bufnr })
+    end
 end
 
 nvim_lsp.lua_ls.setup {
@@ -34,6 +37,11 @@ nvim_lsp.lua_ls.setup {
     }
 }
 
+nvim_lsp.ruff.setup {
+    on_attach = on_attach,
+    filetypes = { "python", "py" }
+}
+
 nvim_lsp.terraformls.setup {
     on_attach = on_attach,
     filetypes = { "terraform", "tf", "terraform-vars" }
@@ -54,5 +62,10 @@ nvim_lsp.html.setup {
 }
 
 nvim_lsp.ts_ls.setup {
-    on_attach = on_attach
+    on_attach = function(client, bufnr)
+        client.server_capabilities.documentFormattingProvider = false
+        client.server_capabilities.documentRangeFormattingProvider = false
+        client.server_capabilities.semanticTokensProvider = false
+        on_attach(client, bufnr)
+    end,
 }
