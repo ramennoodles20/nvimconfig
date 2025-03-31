@@ -37,6 +37,7 @@ packer.startup(function(use)
     use("tpope/vim-commentary") -- comment out lines
     use('lewis6991/gitsigns.nvim')
     use('tpope/vim-fugitive')
+    use('nvim-treesitter/nvim-treesitter-context')
     use({
         "nvim-treesitter/nvim-treesitter",
         run = ":TSUpdate",

@@ -37,6 +37,12 @@ nvim_lsp.lua_ls.setup {
     }
 }
 
+nvim_lsp.pyright.setup {
+    handlers = {
+        ['textDocument/publishDiagnostics'] = function() end
+    }
+}
+
 nvim_lsp.ruff.setup {
     on_attach = on_attach,
     filetypes = { "python", "py" }
@@ -58,6 +64,10 @@ nvim_lsp.docker_compose_language_service.setup {
 }
 
 nvim_lsp.html.setup {
+    on_attach = on_attach
+}
+
+nvim_lsp.bashls.setup {
     on_attach = on_attach
 }
 

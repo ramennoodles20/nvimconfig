@@ -6,5 +6,5 @@ if (not status2) then return end
 
 mason.setup {}
 lspconfig.setup {
-    ensu, e_installed = { 'tailwindcss', 'ruff', 'pyright', 'terraformls' }
+    ensure_installed = { 'tailwindcss', 'ruff', 'pyright', 'terraformls', 'bashls' }
 }
