@@ -1,12 +1,14 @@
 local status, cmp = pcall(require, "cmp")
-if (not status) then return end
+if not status then
+	return
+end
 
-local lspkind = require 'lspkind'
+local lspkind = require("lspkind")
 local luasnip = require("luasnip")
 
 local check_backspace = function()
-  local col = vim.fn.col "." - 1
-  return col == 0 or vim.fn.getline("."):sub(col, col):match "%s"
+	local col = vim.fn.col(".") - 1
+	return col == 0 or vim.fn.getline("."):sub(col, col):match("%s")
 end
 
 cmp.setup({
@@ -15,7 +17,7 @@ cmp.setup({
 			luasnip.lsp_expand(args.body)
 		end,
 	},
-    mapping = cmp.mapping.preset.insert({
+	mapping = cmp.mapping.preset.insert({
 		["<C-b>"] = cmp.mapping.scroll_docs(-4),
 		["<C-f>"] = cmp.mapping.scroll_docs(4),
 		["<C-Space>"] = cmp.mapping.complete(),
@@ -50,8 +52,7 @@ cmp.setup({
 			"i",
 			"s",
 		}),
-
-    }),
+	}),
 	-- sources for autocompletion
 	sources = cmp.config.sources({
 		{ name = "nvim_lsp" }, -- lsp
@@ -62,7 +63,13 @@ cmp.setup({
 	-- configure lspkind for vs-code like icons
 	formatting = {
 		fields = { "kind", "abbr", "menu" },
-		format = lspkind.cmp_format( { with_text = false, maxwidth= 50})
-    },
+		format = lspkind.cmp_format({ with_text = false, maxwidth = 50 }),
+	},
 })
 
+cmp.setup.filetype({ "sql" }, {
+	sources = {
+		{ name = "vim-dadbod-completion" },
+		{ name = "buffer" }, -- text within current buffer
+	},
+})

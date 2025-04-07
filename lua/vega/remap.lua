@@ -24,12 +24,15 @@ nnoremap("<leader>hp", "<cmd>:lua require('harpoon.ui').nav_prev()<CR>")
 
 nnoremap("<C-d>", "<C-d>zz")
 nnoremap("<C-u>", "<C-u>zz")
+nnoremap("<C-b>", "<C-^>")
 nnoremap("<leader>o", "o<esc>")
 nnoremap("<leader>O", "O<esc>")
 nnoremap("x", '"_x')
 nnoremap("dw", 'vb"_d')
 
 nnoremap("<leader>ca", "<cmd>lua vim.lsp.buf.code_action()<CR>")
+nnoremap("K", "<cmd>lua vim.lsp.buf.hover()<CR>")
+nnoremap("<C-f>", "<cmd>:FormatWithLspFallback<CR>")
 
 nnoremap("<leader>t", "<cmd>:lua vim.diagnostic.open_float()<CR>")
 
