@@ -9,21 +9,16 @@ conform.setup({
 		python = { "black", "isort" },
 		javascript = { "prettierd", "prettier", stop_after_first = true },
 		typescript = { "prettierd", "eslint_d", stop_after_first = false },
+		typescriptreact = { "prettierd", "eslint_d", stop_after_first = false },
 		terraform = { "terraformls" },
 		sql = { "sqlfmt" },
+		json = { "jq" },
 	},
 	format_on_save = {
 		lsp_fallback = true,
 		async = false,
 		timeout_ms = 3000,
 	},
-})
-
-vim.api.nvim_create_autocmd("BufWritePre", {
-	pattern = "*",
-	callback = function(args)
-		require("conform").format({ bufnr = args.buf })
-	end,
 })
 
 local function format_with_lsp_fallback()
@@ -35,3 +30,10 @@ local function format_with_lsp_fallback()
 end
 
 vim.api.nvim_create_user_command("FormatWithLspFallback", format_with_lsp_fallback, {})
+
+vim.api.nvim_create_autocmd("BufWritePre", {
+	pattern = "*",
+	callback = function(args)
+		conform.format({ bufnr = args.buf })
+	end,
+})

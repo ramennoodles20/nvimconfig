@@ -15,6 +15,7 @@ packer.startup(function(use)
 	use("nvim-lua/plenary.nvim")
 	use("nvim-telescope/telescope.nvim") -- fuzzy finder
 	use("nvim-telescope/telescope-file-browser.nvim") -- fuzzy finder file browser
+	use({ "nvim-telescope/telescope-fzf-native.nvim", run = "make" })
 	use("kyazdani42/nvim-web-devicons") -- File icons
 	use("L3MON4D3/LuaSnip") -- Snippet
 	use("hoob3rt/lualine.nvim")
@@ -50,4 +51,17 @@ packer.startup(function(use)
 	use("tpope/vim-dadbod")
 	use("kristijanhusak/vim-dadbod-ui")
 	use("kristijanhusak/vim-dadbod-completion")
+	use("stevearc/oil.nvim")
+	use({
+		"MeanderingProgrammer/render-markdown.nvim",
+		after = { "nvim-treesitter" },
+		requires = { "nvim-mini/mini.nvim", opt = true }, -- if you use the mini.nvim suite
+		-- requires = { 'nvim-mini/mini.icons', opt = true }, -- if you use standalone mini plugins
+		-- requires = { 'nvim-tree/nvim-web-devicons', opt = true }, -- if you prefer nvim-web-devicons
+		config = function()
+			require("render-markdown").setup({})
+		end,
+	})
+
+	use("rcarriga/nvim-notify")
 end)

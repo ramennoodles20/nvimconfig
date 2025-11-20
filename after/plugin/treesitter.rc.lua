@@ -2,6 +2,10 @@ local status, ts = pcall(require, "nvim-treesitter.configs")
 if not status then
 	return
 end
+local markdownStatus, markdown = pcall(require, "render-markdown")
+if markdownStatus then
+	markdown.setup({})
+end
 
 ts.setup({
 	indent = { enable = true },
@@ -10,16 +14,17 @@ ts.setup({
 		disable = { "help", "vimdoc" },
 	},
 	ensure_installed = {
-		"tsx",
-		"typescript",
-		"toml",
-		"json",
-		"yaml",
 		"css",
 		"html",
+		"json",
 		"lua",
 		"python",
 		"sql",
+		"toml",
+		"tsx",
+		"typescript",
+		"yaml",
+		"markdown",
 	},
 	context_commentstring = {
 		enable = true,

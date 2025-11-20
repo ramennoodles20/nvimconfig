@@ -7,7 +7,7 @@ local protocol = require("vim.lsp.protocol")
 local attatch_rename = function(client, bufnr)
 	if client.server_capabilities.renameProvider then
 		vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, { buffer = bufnr })
-		print("rename provider attatched")
+		vim.notify("rename provider attatched")
 	end
 end
 
@@ -77,3 +77,14 @@ nvim_lsp.ts_ls.setup({
 })
 
 nvim_lsp.postgres_lsp.setup({})
+
+nvim_lsp.groovyls.setup({
+	on_attach = attatch_rename,
+	cmd = {
+		"java",
+		"-jar",
+		vim.fn.expand(
+			"$HOME/.local/share/nvim/mason/packages/groovy-language-server/build/libs/groovy-language-server-all.jar"
+		),
+	},
+})
